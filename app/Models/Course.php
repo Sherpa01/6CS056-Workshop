@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
-    public const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
-
     protected $fillable = [
         'name',
         'description',
@@ -17,9 +15,11 @@ class Course extends Model
         'is_active',
     ];
 
-    protected $casts = [
-        'duration' => 'integer',
-        'fee' => 'decimal:2',
-        'is_active' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'is_active' => 'boolean',
+            'fee'       => 'decimal:2',
+        ];
+    }
 }
