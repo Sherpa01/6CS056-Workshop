@@ -11,6 +11,7 @@
                 <th>Fee</th>
                 <th>Difficulty</th>
                 <th>Active</th>
+                <th>Owner</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -23,6 +24,7 @@
                     <td>{{ number_format($course->fee, 2) }}</td>
                     <td>{{ $course->difficulty }}</td>
                     <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                    <td>{{ $course->user->name }}</td>
                     <td>
                         <a href="{{ route('courses.show', $course) }}">View</a>
                         <a href="{{ route('courses.edit', $course) }}">Edit</a>
@@ -31,7 +33,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">No courses found.</td>
+                    <td colspan="8">No courses found.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -39,6 +39,7 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group label { display: block; margin-bottom: 4px; }
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group select,
@@ -47,3 +48,13 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 
 .inline-form { display: inline; }
+
+/* Workshop 4: logged-in user and logout button in the navbar */
+.nav-links { display: flex; align-items: center; }
+.nav-user { color: #cbd5e1; margin-left: 20px; font-size: 14px; }
+.logout-form { display: inline; margin: 0 0 0 20px; }
+.nav-button {
+    background: none; border: 1px solid #ffffff; color: #ffffff;
+    padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 14px;
+}
+.nav-button:hover { background: #ffffff; color: #1f2937; }
