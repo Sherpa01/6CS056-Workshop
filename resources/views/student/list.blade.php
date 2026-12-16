@@ -1,33 +1,44 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group search-box">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students...">
+    {{-- Title and main action: stacked on mobile, side by side from md up --}}
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">All students of the institute, shared by every staff member.</p>
+        </div>
+        <x-button :href="route('students.create')" class="w-full md:w-auto">+ Add Student</x-button>
     </div>
 
-    <p id="student-message" class="search-message" role="status"></p>
+    <div class="mt-6 rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+            <input type="search" id="student-search" placeholder="Search students..."
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 md:max-w-sm">
+            <p id="student-message" class="mt-2 min-h-5 text-sm" role="status"></p>
+        </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+        {{-- On narrow screens the table scrolls sideways instead of squashing --}}
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[680px] text-left text-sm">
+                <thead class="bg-gray-50 text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    <tr>
+                        <th class="px-4 py-3">ID</th>
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Phone</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn">Next</button>
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 px-4 py-3">
+            <x-button id="student-previous" variant="secondary" disabled>Previous</x-button>
+            <span id="student-page" class="text-sm font-medium text-gray-700">Page 1</span>
+            <x-button id="student-next" variant="secondary">Next</x-button>
+        </div>
     </div>
 
     <script>
@@ -69,7 +80,7 @@
 
                 const data = await response.json();
                 studentMessage.textContent = '';
-                studentMessage.classList.remove('error');
+                studentMessage.classList.remove('text-red-600');
 
                 studentTableBody.innerHTML = renderStudents(data);
 
@@ -87,9 +98,9 @@
 
         function showStudentError(message) {
             studentMessage.textContent = message;
-            studentMessage.classList.add('error');
+            studentMessage.classList.add('text-red-600');
             // Do not leave older results on screen, and stop paging until data loads
-            studentTableBody.innerHTML = '<tr><td colspan="5">Students could not be loaded.</td></tr>';
+            studentTableBody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-gray-500">Students could not be loaded.</td></tr>';
             document.querySelector('#student-previous').disabled = true;
             document.querySelector('#student-next').disabled = true;
         }
@@ -98,7 +109,7 @@
             if (data.students.length === 0) {
                 return `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-4 py-8 text-center text-gray-500">No students found.</td>
                     </tr>
                 `;
             }
@@ -107,15 +118,17 @@
 
             data.students.forEach(student => {
                 studentTableRows += `
-                    <tr>
-                        <td>${student.id}</td>
-                        <td>${escapeHtml(student.name)}</td>
-                        <td>${escapeHtml(student.email)}</td>
-                        <td>${escapeHtml(student.phone)}</td>
-                        <td>
-                            <a href="/students/${student.id}">View</a>
-                            <a href="/students/${student.id}/edit">Edit</a>
-                            ${deleteForm(`/students/${student.id}`)}
+                    <tr class="hover:bg-gray-50">
+                        <td class="${tableCell} text-gray-500">${student.id}</td>
+                        <td class="${tableCell} font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                        <td class="${tableCell}">${escapeHtml(student.email)}</td>
+                        <td class="${tableCell}">${escapeHtml(student.phone)}</td>
+                        <td class="${tableCell}">
+                            <div class="flex items-center gap-3">
+                                <a href="/students/${student.id}" class="${tableLink}">View</a>
+                                <a href="/students/${student.id}/edit" class="${tableLink}">Edit</a>
+                                ${deleteForm(`/students/${student.id}`)}
+                            </div>
                         </td>
                     </tr>
                 `;
