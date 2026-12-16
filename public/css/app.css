@@ -58,3 +58,11 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
     padding: 4px 12px; border-radius: 4px; cursor: pointer; font-size: 14px;
 }
 .nav-button:hover { background: #ffffff; color: #1f2937; }
+
+/* Workshop 5: search boxes and pagination */
+.search-box { margin-top: 20px; }
+.search-box input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.search-message { min-height: 1.2em; margin: 0 0 8px; }
+.search-message.error { color: #c5221f; }
+.pagination { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.pagination .btn:disabled { background: #9ca3af; cursor: not-allowed; }
