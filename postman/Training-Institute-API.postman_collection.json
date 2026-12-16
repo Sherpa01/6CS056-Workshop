@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Training Institute API",
+    "description": "Workshop 3 REST API for Students and Courses. Start the app with `php artisan serve`, then run the requests from top to bottom. Creating a student or course saves its id, which the later requests use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "student_id", "value": "1" },
+    { "key": "course_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List students (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Create student (201)",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('student_id', pm.response.json().data.id);"
+            ] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"Ram Shrestha\",\n    \"email\": \"ram.shrestha@example.com\",\n    \"phone\": \"9800000010\",\n    \"address\": \"Bhaktapur\",\n    \"date_of_birth\": \"2001-08-20\"\n}" },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Create student - invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"\",\n    \"email\": \"not-an-email\"\n}" },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        {
+          "name": "Show student (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/{{student_id}}"
+          }
+        },
+        {
+          "name": "Update student (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"Ram Shrestha\",\n    \"email\": \"ram.shrestha@example.com\",\n    \"phone\": \"9811111110\",\n    \"address\": \"Kathmandu\",\n    \"date_of_birth\": \"2001-08-20\"\n}" },
+            "url": "{{baseUrl}}/students/{{student_id}}"
+          }
+        },
+        {
+          "name": "Delete student (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/{{student_id}}"
+          }
+        },
+        {
+          "name": "Show deleted student (404)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/{{student_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "List courses (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses"
+          }
+        },
+        {
+          "name": "Create course (201)",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "pm.test('Status is 201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('course_id', pm.response.json().data.id);"
+            ] }
+          }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"Mobile App Development\",\n    \"description\": \"Building apps that use REST APIs\",\n    \"duration\": 10,\n    \"fee\": 35000,\n    \"difficulty\": \"Medium\",\n    \"is_active\": true\n}" },
+            "url": "{{baseUrl}}/courses"
+          }
+        },
+        {
+          "name": "Create course - invalid (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"Bad Course\",\n    \"duration\": 0,\n    \"fee\": -5,\n    \"difficulty\": \"Expert\"\n}" },
+            "url": "{{baseUrl}}/courses"
+          }
+        },
+        {
+          "name": "Show course (200)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/{{course_id}}"
+          }
+        },
+        {
+          "name": "Update course (200)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n    \"name\": \"Mobile App Development\",\n    \"description\": \"Building apps that use REST APIs\",\n    \"duration\": 12,\n    \"fee\": 38000,\n    \"difficulty\": \"Hard\",\n    \"is_active\": false\n}" },
+            "url": "{{baseUrl}}/courses/{{course_id}}"
+          }
+        },
+        {
+          "name": "Delete course (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/{{course_id}}"
+          }
+        },
+        {
+          "name": "Show deleted course (404)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/{{course_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
